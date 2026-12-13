@@ -1,6 +1,6 @@
 import {startHandTracking} from './src/hand-tracking.js';
 import {createSkeleton} from './src/hand-skeleton.js?v=3';
-import {createFingertipInteractions} from './src/fingertip-interactions.js?v=3';
+import {createFingertipInteractions} from './src/fingertip-interactions.js?v=4';
 import * as THREE from './three.module.js';
 import {config} from './config.js?v=9';
 const canvas=document.querySelector('#scene'),video=document.querySelector('#camera'),status=document.querySelector('#status');
