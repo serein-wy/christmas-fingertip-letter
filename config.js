@@ -1,0 +1,1 @@
+export const config={desktopParticles:12500,mobileParticles:4650,scrollDistance:1050,pointerRadius:.85,pointerStrength:.23,freePointerRadius:1.8,freePointerStrength:.7,envelopeWidthRatio:.48,ambientFraction:.42,colors:['#f7f8ff','#e7efff','#f6c4dc','#efb6d2','#d9bce6'],openingSeconds:1.05,dissolveSeconds:2.4,showIntroText:false,showOutroText:false};
