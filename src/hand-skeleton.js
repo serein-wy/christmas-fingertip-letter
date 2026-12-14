@@ -1,4 +1,4 @@
-import {visual} from './visual-config.js?v=3';
+import {visual} from './visual-config.js?v=4';
 import {createHandScaleTracker} from './hand-scale.js';
 const links=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
 const nodes=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];

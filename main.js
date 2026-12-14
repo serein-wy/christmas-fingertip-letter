@@ -1,6 +1,6 @@
 import {startHandTracking} from './src/hand-tracking.js';
-import {createSkeleton} from './src/hand-skeleton.js?v=3';
-import {createFingertipInteractions} from './src/fingertip-interactions.js?v=4';
+import {createSkeleton} from './src/hand-skeleton.js?v=4';
+import {createFingertipInteractions} from './src/fingertip-interactions.js?v=6';
 import * as THREE from './three.module.js';
 import {config} from './config.js?v=9';
 const canvas=document.querySelector('#scene'),video=document.querySelector('#camera'),status=document.querySelector('#status');
@@ -23,7 +23,7 @@ const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new T
 #include <colorspace_fragment>
 }`});scene.add(new THREE.Points(geometry,material));
 const handOverlay=document.querySelector('#hand-overlay'),skeleton=createSkeleton(handOverlay),fingertips=createFingertipInteractions();let tracker=null,trackerStarting=false,trackingGeneration=0;
-if(['localhost','127.0.0.1','::1'].includes(location.hostname)&&new URLSearchParams(location.search).has('dev'))import('./src/dev-panel.js?v=3').then(m=>m.mountDevPanel());
+if(['localhost','127.0.0.1','::1'].includes(location.hostname)&&new URLSearchParams(location.search).has('dev'))import('./src/dev-panel.js?v=5').then(m=>m.mountDevPanel());
 async function beginTracking(){if(tracker||trackerStarting)return;trackerStarting=true;const generation=trackingGeneration;const next=await startHandTracking(video,{onFrame(frame){const handScales=skeleton.render(frame);fingertips.update({...frame,handScales})},onError(error){console.error('手部追踪不可用',error);status.textContent='手部识别暂时不可用，请检查资源或刷新页面。';status.classList.add('visible')}});trackerStarting=false;if(!next)return;if(generation!==trackingGeneration){next.stop();return}tracker=next;handOverlay.classList.add('active')}
 let progress=0,phase='intro',opening=0,dissolve=0,stream=null,mouse=new THREE.Vector2(100,100),touch=null,last=performance.now(),audioContext;const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),hit=new THREE.Vector3();
 function desiredPixelRatio(){let original=Math.min(devicePixelRatio||1,1.7);if(phase==='camera')return original;let budget=Math.sqrt(4200000/Math.max(1,innerWidth*innerHeight));return Math.max(original,Math.min(devicePixelRatio||1,2.25,budget))}
